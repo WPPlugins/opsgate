@@ -2,7 +2,7 @@
 /**
  * Plugin Name: OpsGate
  * Description: OpsGate connects WordPress sites to the OpsGate platform for evidence-backed site triage, reports, alerts, and operational visibility.
- * Version: 0.10.8
+ * Version: 0.10.9
  * Author: OpsGate
  * Requires at least: 6.5
  * Requires PHP: 8.1
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'OPSGATE_VERSION' ) ) {
-    define( 'OPSGATE_VERSION', '0.10.8' );
+    define( 'OPSGATE_VERSION', '0.10.9' );
 }
 
 if ( ! defined( 'OPSGATE_PLUGIN_FILE' ) ) {

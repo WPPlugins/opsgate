@@ -12641,7 +12641,7 @@ class OpsGate_Admin {
             $pub_grade        = isset( $pub_data['grade'] ) ? strtolower( trim( (string) $pub_data['grade'] ) ) : '';
             $pub_checked_at   = isset( $pub_data['checked_at'] ) ? trim( (string) $pub_data['checked_at'] ) : '';
             $pub_checked_label = '' !== $pub_checked_at ? self::canonical_report_datetime_label( $pub_checked_at ) : '';
-            echo '<div class="opsgate-card" style="margin-top:16px;border-left:3px solid #0073aa;">';
+            echo '<div class="opsgate-card" style="margin-top:16px;border-left:3px solid var(--og-blue);">';
             echo '<div class="opsgate-clients-surface-header"><h3 class="opsgate-clients-surface-title">Public Check Results</h3>';
             if ( '' !== $pub_checked_label ) {
                 echo '<span class="opsgate-clients-surface-link">Last checked: ' . esc_html( $pub_checked_label ) . '</span>';
@@ -19459,10 +19459,15 @@ class OpsGate_Admin {
         <div class="wrap opsgate-admin opsgate-admin-remote-companion opsgate-admin-tab-overview">
             <h1 class="wp-heading-inline">
                 <span class="opsgate-remote-logo-mark">
-                    <svg class="opsgate-remote-logo-shield" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect width="40" height="40" rx="8" fill="#0073aa"/>
-                        <path d="M20 6L8 11v9c0 7.18 5.14 13.9 12 15.57C27.86 33.9 32 27.18 32 20V11L20 6z" fill="white" opacity="0.95"/>
-                        <path d="M17 20l2.5 2.5L24 17" stroke="#0073aa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <?php
+                    // 0.10.9: the APPROVED OpsGate mark — a capsule outline with a
+                    // centre dot, monochrome. Geometry measured on the painted
+                    // product mark (20x32, 1px stroke, r10). The former generic
+                    // blue shield is an explicitly rejected treatment.
+                    ?>
+                    <svg class="opsgate-remote-logo-shield" viewBox="0 0 20 32" width="20" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <rect x="0.5" y="0.5" width="19" height="31" rx="9.5" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="10" cy="16" r="2.5" fill="currentColor"/>
                     </svg>
                     <span class="opsgate-remote-logo-text">OpsGate</span>
                 </span>
@@ -20093,7 +20098,7 @@ class OpsGate_Admin {
         ?>
         <div class="wrap opsgate-admin opsgate-admin-remote-companion opsgate-admin-tab-<?php echo esc_attr( $active_tab ); ?>">
             <h1 class="wp-heading-inline">
-                <span class="dashicons dashicons-shield-alt" style="color:#0073aa;vertical-align:middle;margin-right:10px;font-size:32px;"></span>
+                <span class="dashicons dashicons-shield-alt opsgate-heading-mark"></span>
                 OpsGate
             </h1>
             <hr class="wp-header-end">
@@ -20466,7 +20471,7 @@ class OpsGate_Admin {
         ?>
         <div class="wrap opsgate-admin opsgate-admin-remote-companion opsgate-admin-tab-<?php echo esc_attr( $active_tab ); ?>">
             <h1 class="wp-heading-inline">
-                <span class="dashicons dashicons-shield-alt" style="color:#0073aa;vertical-align:middle;margin-right:10px;font-size:32px;"></span>
+                <span class="dashicons dashicons-shield-alt opsgate-heading-mark"></span>
                 OpsGate
             </h1>
             <hr class="wp-header-end">
@@ -21285,7 +21290,7 @@ class OpsGate_Admin {
             ?>
             <div class="wrap opsgate-admin opsgate-admin-tab-<?php echo esc_attr( $active_tab ); ?>">
                 <h1 class="wp-heading-inline">
-                    <span class="dashicons dashicons-shield-alt" style="color:#0073aa;vertical-align:middle;margin-right:10px;font-size:32px;"></span>
+                    <span class="dashicons dashicons-shield-alt opsgate-heading-mark"></span>
                     OpsGate
                 </h1>
                 <hr class="wp-header-end">
@@ -21349,10 +21354,9 @@ class OpsGate_Admin {
         <div class="wrap opsgate-admin opsgate-admin-tab-<?php echo esc_attr( $active_tab ); ?><?php echo 'overview' === $active_tab ? ' opsgate-admin-overview' : ''; ?>">
             <h1 class="wp-heading-inline opsgate-central-header-logo">
                 <span class="opsgate-remote-logo-mark">
-                    <svg class="opsgate-remote-logo-shield" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect width="40" height="40" rx="8" fill="#0073aa"/>
-                        <path d="M20 6L8 11v9c0 7.18 5.14 13.9 12 15.57C27.86 33.9 32 27.18 32 20V11L20 6z" fill="white" opacity="0.95"/>
-                        <path d="M17 20l2.5 2.5L24 17" stroke="#0073aa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <svg class="opsgate-remote-logo-shield" viewBox="0 0 20 32" width="20" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <rect x="0.5" y="0.5" width="19" height="31" rx="9.5" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="10" cy="16" r="2.5" fill="currentColor"/>
                     </svg>
                     <span class="opsgate-remote-logo-text">OpsGate</span>
                 </span>

@@ -2,9 +2,9 @@
 Contributors: opsgate
 Tags: site monitoring, security, reports, alerts, uptime
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.10.8
+Stable tag: 0.10.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,26 +69,26 @@ Connected capabilities vary by plan and may include deeper site triage, operatio
 
 = Choose the level of operational intelligence you need =
 
-**Free** — Start with supported public site intelligence using externally observable signals. Free is
+**Free** — Start with supported public site intelligence for up to three sites using externally observable signals. Free is
 designed for an initial view of site condition without requiring authenticated access to private
 WordPress inventory.
 
-**Starter** — Connect one WordPress site for deeper operational intelligence. Starter brings
+**Starter** — Connect up to three WordPress sites for deeper operational intelligence. Starter brings
 WordPress-specific inventory and assessment into OpsGate so you can move beyond public observation into
 connected site operations.
 
-**Pro** — Expand from assessment into a broader professional operating workflow. Pro is designed for
+**Pro** — Connect up to ten WordPress sites and expand from assessment into a broader professional operating workflow. Pro is designed for
 professionals managing multiple sites who need deeper reporting, alerts, operational history, and
 connected site intelligence.
 
-**Agency** — Operate across a client portfolio. Agency brings multi-site intelligence, portfolio
+**Agency** — Operate across a client portfolio of up to fifty connected WordPress sites. Agency brings multi-site intelligence, portfolio
 prioritization, professional reporting, branding, and agency-level workflows into one OpsGate operating
 environment.
 
 The progression is straightforward:
 
 * **Free** — observe externally
-* **Starter** — understand one site deeply
+* **Starter** — understand your connected sites deeply
 * **Pro** — operate professionally across sites
 * **Agency** — command a client portfolio
 
@@ -206,15 +206,19 @@ Available capabilities depend on the active OpsGate plan.
 
 == Screenshots ==
 
-1. WordPress site intelligence - Current condition, site context, connection status, and immediate operational priorities.
-2. Site Scan - Detailed assessment across WordPress inventory, operational checks, findings, ownership, and verification.
-3. Operations Dashboard - Site behavior, posture, changes, and operational intelligence across time.
-4. Portfolio Intelligence - Prioritize attention across multiple managed WordPress sites.
-5. Reports - Turn operational activity and site condition into professional client-ready reporting.
-6. Alerts - Configure how important operational changes are surfaced.
-7. Activity and history - Review the sequence of runs, findings, decisions, reports, alerts, and recorded operational events.
+1. The OpsGate companion on a connected site: current score, connection state, and the Run Security Scan control.
+2. Connected evidence breakdown across inventory, updates, vulnerabilities, uptime and performance, logs, certificate expiry, site health and broken links.
+3. Reports, alerts and activity for this site, each continuing into the OpsGate web console.
+4. First screen after activation: run a free public check, or connect the site with a pairing code.
+5. Connecting the site with a pairing code from your OpsGate account.
 
 == Changelog ==
+
+= 0.10.9 =
+
+* Refreshed the plugin interface to match the current OpsGate product design.
+* Confirmed compatibility with WordPress 7.1.
+* No change to connection, scanning, reports, alerts or activity behaviour.
 
 = 0.10.8 =
 
