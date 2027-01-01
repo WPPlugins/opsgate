@@ -1,0 +1,184 @@
+/* OpsGate screen. Colours, proportions and the score dial are those of the OpsGate console, light theme:
+   neutral graphite, titanium for selection and progress, and green, amber and red only for a real state. No blue. */
+@font-face{font-family:"OpsGate Geist";src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.opsgate{--sheet:#fff;--ink:#111418;--ink2:#4c5056;--ink3:#5f646a;--data:#3d4147;--sel:#5f646a;--bad:#b92d25;--bad-hi:#d64c42;--warn:#8a5700;--warn-hi:#d9942a;--ok:#157350;--ok-hi:#2f9f74;--low:#8d9398;--tick:#11141826;--hair:#11141812;--hair2:#11141824;--track:#e7e8ea;
+max-width:1180px;margin:26px 20px 0 0;color:var(--ink);font:400 15px/1.55 "OpsGate Geist",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.opsgate *{box-sizing:border-box}
+.opsgate :is(h2,h3,p,ul,ol,dl,dd){margin:0;padding:0}
+.opsgate :is(h2,h3){color:var(--ink);font-family:inherit;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+.opsgate p{font-size:15px;color:var(--ink2);line-height:1.55;text-wrap:pretty}
+.opsgate :is(h2,h3):focus{outline:none;box-shadow:none}
+.opsgate [hidden]{display:none!important}
+.og-brand{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)!important;letter-spacing:-.01em}
+.og-brand svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:2.3}
+.og-brand circle{fill:var(--ink);stroke:none}
+.opsgate .og-site{font-size:30px;line-height:1.18;margin:12px 0 7px;letter-spacing:-.034em;overflow-wrap:anywhere}
+.og-facts{display:flex;flex-wrap:wrap;gap:3px 26px}
+.og-facts span+span{position:relative}
+.og-facts span+span::before{content:"";position:absolute;left:-13px;top:4px;height:15px;width:1px;background:var(--hair2)}
+.og-dot{color:var(--ink);font-weight:500}
+.og-dot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.og-ok{--c:var(--ok-hi);--t:var(--ok)}.og-warn{--c:var(--warn-hi);--t:var(--warn)}.og-bad{--c:var(--bad-hi);--t:var(--bad)}.og-none{--c:var(--low);--t:var(--ink2)}
+.og-sheet{background:var(--sheet);border-radius:16px;margin-top:20px;box-shadow:0 0 0 1px var(--hair),0 1px 2px #1114180a,0 16px 32px -20px #11141826}
+.og-alone{padding:38px 40px 40px;max-width:760px}
+.og-alone h2{font-size:27px;line-height:1.2;margin-bottom:10px}
+.og-alone p+p{margin-top:10px}
+.og-alone code{display:block;width:fit-content;margin-top:8px;font-size:12.5px;overflow-wrap:anywhere;padding:2px 6px;background:rgba(0,0,0,.05);border-radius:3px}
+.opsgate .og-chip{display:inline-flex;align-items:center;gap:7px;border-radius:6px;padding:3px 10px 3px 9px;margin-bottom:14px;font-size:13.5px;font-weight:600;color:var(--t);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.og-chip::before{content:"";width:6px;height:6px;border-radius:2px;background:currentColor}
+.og-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.opsgate .og-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 16px;border:0;border-radius:9px;font:600 14.5px/1.2 "OpsGate Geist",system-ui,sans-serif;letter-spacing:-.005em;word-spacing:.08em;text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,box-shadow .15s}
+.opsgate .og-main{background:var(--ink);color:#fff}
+.opsgate .og-main:hover{background:#2a2e34;color:#fff}
+.opsgate .og-ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #11141833,0 1px 2px #11141812}
+.opsgate .og-ghost:hover{background:#f3f4f5;color:var(--ink)}
+.opsgate .og-btn[aria-disabled=true],.opsgate .og-off{opacity:.6;cursor:default}
+.opsgate :is(a,button,input,select):focus-visible{outline:2px solid var(--sel);outline-offset:2px;box-shadow:none}
+.opsgate .og-link{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:3px}
+.opsgate .og-link:hover{color:var(--ink);text-decoration-color:currentColor}
+.opsgate .og-small{font-size:13.5px;color:var(--ink3)}
+.opsgate .og-small .og-link{color:inherit;white-space:nowrap}
+.opsgate .og-error{color:var(--bad);font-size:14px;font-weight:500;margin-top:10px;max-width:60ch}
+.opsgate .og-note{margin-top:20px;padding:12px 18px;border-radius:12px;background:#1114180a;color:var(--ink);font-weight:500}
+.og-alone .og-note{margin:0 0 20px}
+.og-live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sel);margin-right:10px;animation:og-p 1.6s ease-in-out infinite}
+.og-data{--c:var(--sel);--t:var(--data)}
+.og-data.og-chip::before{border-radius:50%;animation:og-p 1.6s ease-in-out infinite}
+.opsgate .og-note.og-live{background:color-mix(in srgb,var(--sel) 12%,transparent)}
+.opsgate .og-note.og-alert{position:relative;padding-left:38px;background:color-mix(in srgb,var(--warn-hi) 14%,transparent)}
+.og-alert::before{content:"";position:absolute;left:18px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--warn-hi)}
+.opsgate .og-text{appearance:none;border:0;background:none;padding:0;margin:0 0 0 4px;font:inherit;cursor:pointer}
+@keyframes og-p{50%{opacity:.25}}
+
+/* before a connection */
+.og-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.og-lead{padding:38px 44px 38px 40px}
+.og-lead h2{font-size:29px;line-height:1.16;margin-bottom:12px;letter-spacing:-.034em}
+.og-split{overflow:hidden}
+.og-side{padding:38px 40px 36px;border-left:1px solid var(--hair);background:#f5f6f7}
+.og-unlit{position:relative;width:220px;margin:-14px auto 14px}
+.og-unlit.og-dial svg{background:none}
+.opsgate .og-unlit p{position:absolute;left:50%;top:59.4%;transform:translate(-50%,-50%);width:92px;text-align:center;font-size:13.5px;line-height:1.35;font-weight:500}
+.og-side h3,.og-unseen h3,.og-why h3,.og-soft h3{font-size:17px;line-height:1.35;margin-bottom:4px}
+.opsgate .og-form{margin-top:26px}
+.opsgate :is(.og-form,.og-dialog,.og-signin) label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:7px}
+.opsgate :is(input[type=text],input[type=email],select){width:100%;min-height:42px;margin:0;padding:8px 13px;border:1px solid #868b90;border-radius:9px;background-color:#fff;color:var(--ink);font:400 15px/1.4 "OpsGate Geist",system-ui,sans-serif;box-shadow:none}
+.opsgate :is(input,select):is(:hover,:focus){border-color:var(--sel);color:var(--ink);box-shadow:none}
+.opsgate a:focus{box-shadow:none}
+.opsgate .og-link:focus{color:var(--ink)}
+.opsgate input[aria-invalid=true]{border-color:var(--bad-hi)}
+.og-form .og-btn{margin:14px 0 16px}
+.og-adds{list-style:none;margin:16px 0 0!important}
+.og-adds li{margin:0;padding:10px 0;border-top:1px solid var(--hair);color:var(--ink);font-weight:500}
+.og-side .og-small{margin-top:16px}
+.og-unseen{margin-top:24px;padding-top:20px;border-top:1px solid var(--hair)}
+.og-lead>.og-small{margin-top:14px}
+.og-lead>h2+p+.og-small{margin-top:5px}
+.og-row{position:relative;padding:12px 0 12px 20px;border-top:1px solid var(--hair)}
+.og-rows .og-row:first-child{border-top:0}
+.og-row::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;border-radius:50%;background:var(--c,var(--low))}
+.og-un::before,.og-wait::before{background:none;box-shadow:inset 0 0 0 1.5px var(--low)}
+.og-wait::before{animation:og-p 1.6s ease-in-out infinite}
+.og-row dt{font-weight:600;color:var(--ink)}
+.og-row dd{color:var(--ink2);overflow-wrap:anywhere}
+.og-row dd b{color:var(--t);font-weight:600}
+.og-row dd span{display:block;font-size:13.5px;color:var(--ink3);margin-top:2px}
+
+/* connected */
+.og-hero{position:relative;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0 38px;padding:26px 44px 34px 26px;overflow:hidden}
+.og-dial{--b:var(--low);--bt:var(--ink3)}
+.og-dial.og-t-bad{--b:var(--bad-hi);--bt:var(--bad)}.og-dial.og-t-warn{--b:var(--warn-hi);--bt:var(--warn)}.og-dial.og-t-ok{--b:var(--ok-hi);--bt:var(--ok)}
+.og-dial svg{display:block;width:100%;overflow:visible;background:radial-gradient(circle closest-side at 50% 55%,color-mix(in srgb,var(--b) 14%,transparent),color-mix(in srgb,var(--b) 4%,transparent) 62%,transparent)}
+.og-dial text{font-family:inherit;font-size:13px;text-anchor:middle;fill:var(--ink3)}
+.og-dial .og-n{font-size:104px;font-weight:600;letter-spacing:-.065em;fill:var(--ink)}
+.og-dial .og-nl{font-size:15px;font-weight:500;fill:var(--ink2)}
+.og-dial .og-nb{font-size:14px;font-weight:600;fill:var(--bt)}
+.og-inner{fill:none;stroke:var(--hair)}
+.og-s1{stop-color:#fff}.og-s2{stop-color:#eff0f1}.og-s3{stop-color:#11141814}.og-s4{stop-color:#1114182e}
+.og-band{fill:none;stroke-width:2.5;stroke-linecap:round;opacity:.42}.og-band.og-on{opacity:1}
+.og-b-bad{stroke:var(--bad-hi)}.og-b-warn{stroke:var(--warn-hi)}.og-b-ok{stroke:var(--ok-hi)}
+.og-tick{stroke:var(--tick);stroke-width:2;stroke-linecap:round}.og-tick.og-on{stroke:var(--b)}
+.og-loss{fill:none;stroke:var(--l);stroke-width:10}
+.og-needle{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}.og-tip{fill:var(--ink)}
+.og-l-bad{--l:var(--bad-hi)}.og-l-warn{--l:var(--warn-hi)}.og-l-low{--l:var(--low)}.og-l-data{--l:var(--data)}
+.og-verdict{padding-top:24px}
+.og-verdict h2{font-size:31px;line-height:1.13;margin-bottom:10px;letter-spacing:-.036em}
+.og-areas{margin-top:26px;display:grid;gap:18px}
+.og-area p{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin-bottom:7px}
+.og-area b{font-weight:600;color:var(--ink)}
+.og-area span{font-size:14px;color:var(--ink3)}
+.og-area strong{margin-left:auto;font-size:14.5px;font-weight:600;color:var(--t)}
+.og-area i{position:relative}
+.og-area i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(60% - 1px),#fff calc(60% - 1px),#fff calc(60% + 1px),transparent calc(60% + 1px)),linear-gradient(90deg,transparent calc(85% - 1px),#fff calc(85% - 1px),#fff calc(85% + 1px),transparent calc(85% + 1px))}
+.og-area i,.og-why li i{display:block;height:8px;border-radius:2px;background:var(--track);overflow:hidden}
+.og-area u,.og-why li u{display:block;height:100%;border-radius:2px;background:var(--c)}
+.og-full{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:18px;font-size:14px;color:var(--ink3)}
+.og-full ul{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none}
+.og-full li{margin:0;color:var(--ink);font-weight:500}
+.og-full li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok-hi);margin:0 7px 2px 0}
+.og-pair{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+.og-pair .og-sheet{margin-top:16px;padding:24px 28px 22px}
+.og-why ol{list-style:none;margin:14px 0 0;counter-reset:n}
+.og-why li{counter-increment:n;margin:0;display:grid;grid-template-columns:22px 8px minmax(0,1fr) 84px 62px;gap:0 12px;align-items:start;padding:13px 0;border-top:1px solid var(--hair)}
+.og-why li::before{content:counter(n);color:var(--ink3);font-size:14px;line-height:23px}
+.og-why li::after{content:"";grid-column:2;grid-row:1;width:8px;height:8px;border-radius:2px;background:var(--l);margin-top:8px}
+.og-why li div{grid-column:3;grid-row:1}
+.og-why li b{display:block;font-weight:600;color:var(--ink);line-height:23px}
+.og-why li span{display:block;font-size:14px;color:var(--ink3)}
+.og-why li i{height:6px;margin-top:9px;grid-column:4;grid-row:1}
+.og-why li u{background:var(--l)}
+.og-why li strong{grid-column:5;grid-row:1;text-align:right;font-weight:600;line-height:23px;white-space:nowrap}
+.og-soft dl{margin:12px 0 16px}
+.og-soft dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--hair)}
+.og-soft dt{color:var(--ink2)}
+.og-soft dd{text-align:right;font-weight:600;color:var(--ink)}
+.og-soft dd span{display:block;font-size:13.5px;font-weight:400;color:var(--warn)}
+.og-soft>.og-link{display:inline-block;margin-top:6px;font-size:14px}
+.og-signin{margin-top:18px;padding-top:18px;border-top:1px solid var(--hair)}
+.og-signin div{display:flex;gap:8px;align-items:center}
+.opsgate .og-signin select{min-height:38px;flex:1;min-width:0;max-width:none;padding:6px 30px 6px 12px}
+.og-signin span{font-size:14px;color:var(--ok);font-weight:500}
+.og-signin span:empty{display:none}
+.og-only{margin-top:16px;padding-top:24px;padding-bottom:26px}
+.og-only .og-signin{margin:0;padding:0;border:0}
+.og-only .og-small{margin-top:10px}
+.og-foot{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 2px 0;font-size:13.5px;color:var(--ink3)}
+
+.og-dialog{width:min(520px,calc(100vw - 32px));padding:30px 32px 32px;border:0;border-radius:16px;color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 30px 80px -20px #11141866}
+.og-dialog::backdrop{background:#11141880}
+.og-dialog h2{font-size:23px;margin-bottom:6px}
+.og-dialog label{margin-top:20px}
+.opsgate .og-dialog input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.og-dialog .og-small{margin-top:14px}
+.og-dialog .og-nocode{margin-top:9px}
+
+.og-still{display:grid;gap:14px;min-height:190px;align-content:center}
+.og-bar{height:14px;border-radius:4px;background:var(--track);animation:og-p 1.6s ease-in-out infinite}
+.og-bar:nth-child(1){width:46%}.og-bar:nth-child(2){width:78%}.og-bar:nth-child(3){width:60%}
+
+@media(max-width:1180px){
+.og-hero{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0 28px;padding-right:30px}
+.og-verdict h2{font-size:27px}
+.og-pair{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:900px){
+.opsgate{margin-right:10px}
+.og-split,.og-hero{grid-template-columns:minmax(0,1fr)}
+.og-side{border-left:0;border-top:1px solid var(--hair)}
+.og-hero{padding:14px 22px 28px}
+.og-dial svg{max-width:350px;margin:auto}
+.og-verdict{padding-top:10px}
+}
+@media(max-width:600px){
+.opsgate .og-site{font-size:25px}
+.og-facts{display:grid}.og-facts span+span::before{display:none}
+.og-lead,.og-side,.og-alone{padding:26px 22px}
+.og-lead h2,.og-alone h2,.og-verdict h2{font-size:24px}
+.og-acts .og-btn,.og-form .og-btn{width:100%;min-height:44px}
+.opsgate :is(input[type=text],input[type=email],select){font-size:16px;min-height:44px}
+.og-pair .og-sheet{padding:22px 20px}
+.og-why li{grid-template-columns:18px 8px minmax(0,1fr) auto;gap:0 9px}
+.og-why li i{display:none}.og-why li strong{grid-column:4}
+.og-foot .og-link{padding:6px 0}
+}
+@media(prefers-reduced-motion:reduce){.opsgate *{animation:none!important;transition:none!important}}

@@ -1,17 +1,9 @@
 <?php
 /**
- * OpsGate uninstall cleanup (14-J / G2-02).
+ * Runs only when the plugin is deleted. Removes every OpsGate setting, the connection credential and the temporary
+ * records of all versions, on one site or on every site of a network. It contacts nobody.
  *
- * Deactivation leaves all opsgate_* options in wp_options — including the connector
- * site credential, the inbound token, the license JSON, and third-party provider
- * secrets (Stripe/Twilio/Telegram/AWS keys). That is both a WordPress.org
- * submission-guideline gap and a privacy-hygiene gap: a stale connector credential
- * must not survive a real uninstall.
- *
- * This file runs ONLY on a real uninstall (WordPress loads uninstall.php when the
- * plugin is deleted). It removes every opsgate_* option and the plugin's transients,
- * on single-site and every site of a multisite network. It does NOT change
- * deactivation behavior.
+ * @package OpsGate
  */
 
 // Guard: only ever run in the real WordPress uninstall context.
@@ -29,6 +21,14 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  */
 function opsgate_uninstall_cleanup_current_site() {
     global $wpdb;
+
+    // 0) The support export of versions before 0.10.10, where the new version was never opened.
+    if ( ! class_exists( 'OpsGate_Admin', false ) ) { // a second copy of the plugin can be active in another folder
+        require_once __DIR__ . '/includes/class-opsgate-admin.php';
+    }
+    if ( method_exists( 'OpsGate_Admin', 'delete_old_export' ) ) {
+        OpsGate_Admin::delete_old_export();
+    }
 
     // 1) All options whose name starts with 'opsgate_'. LIKE wildcards in the value
     //    are escaped so '_' is a literal underscore, not a single-char match.
